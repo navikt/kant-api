@@ -14,7 +14,6 @@ data class SaksdataRequest(
     val kabalReference: UUID,
     val sakstype: Type,
     val ytelse: Ytelse,
-    val trygderettenSaksnummer: String?,
 )
 
 data class SaksdataUpdateRequest(

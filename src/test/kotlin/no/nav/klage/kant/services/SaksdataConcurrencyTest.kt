@@ -210,7 +210,6 @@ class SaksdataConcurrencyTest
                         kabalReference = UUID.randomUUID(),
                         sakstype = Type.ANKE_ETTER_2027,
                         ytelse = Ytelse.SYK_SYK,
-                        trygderettenSaksnummer = "1234",
                     ),
                 )
             service.updateKvalitetsvurdering(id = created.id, request = completedAssessment)

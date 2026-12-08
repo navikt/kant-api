@@ -91,7 +91,6 @@ class SaksdataServiceTest {
                     kabalReference = reference,
                     sakstype = sakstype,
                     ytelse = Ytelse.SYK_SYK,
-                    trygderettenSaksnummer = "1234",
                 ),
             )
 
@@ -121,7 +120,6 @@ class SaksdataServiceTest {
                     kabalReference = reference,
                     sakstype = sakstype,
                     ytelse = Ytelse.SYK_SYK,
-                    trygderettenSaksnummer = "1234",
                 ),
             )
 
@@ -144,7 +142,6 @@ class SaksdataServiceTest {
                 kabalReference = reference,
                 sakstype = sakstype,
                 ytelse = Ytelse.SYK_SYK,
-                trygderettenSaksnummer = "1234",
             )
 
         assertThrows<InvalidSakstypeException> { service.create(request) }
@@ -163,7 +160,6 @@ class SaksdataServiceTest {
                     kabalReference = reference,
                     sakstype = entity.sakstype,
                     ytelse = entity.ytelse,
-                    trygderettenSaksnummer = "1234",
                 ),
             )
 

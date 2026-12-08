@@ -90,7 +90,7 @@ class SaksdataService(
                     tilknyttetEnhetId = null,
                     tilbakekreving = null,
                     kvalitetsvurdering = kvalitetsvurdering,
-                    trygderettenSaksnummer = input.trygderettenSaksnummer,
+                    trygderettenSaksnummer = null,
                 ),
             ).toResponse()
     }
