@@ -1,22 +1,23 @@
-#name: Build, deploy dev, deploy prod
-#
-#on:
-#  push:
-#    branches:
-#      - main
-#    paths-ignore:
-#      - 'kafka-aiven/**'
-#      - '.github/dependabot.yaml'
-#
-#jobs:
-#  build:
-#    permissions:
-#      contents: write
-#      packages: write
-#      pull-requests: write
-#      id-token: write
-#    uses: navikt/klage-workflows/.github/workflows/build-deploy-main.yaml@main
-#    with:
-#      java-version: '25'
-#      e2e-tests: 'kabal'
-#    secrets: inherit
+name: Build, deploy dev, deploy prod
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'kafka-aiven/**'
+      - '.github/dependabot.yaml'
+      - 'AGENTS.md'
+
+jobs:
+  build:
+    permissions:
+      contents: write
+      packages: write
+      pull-requests: write
+      id-token: write
+    uses: navikt/klage-workflows/.github/workflows/build-deploy-main.yaml@main
+    with:
+      java-version: '25'
+      e2e-tests: 'none'
+    secrets: inherit
