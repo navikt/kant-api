@@ -26,7 +26,8 @@ data class AnkeITRKvalitetsvurderingV1(
     ) {
         enum class RettensSammensetningEnum {
             ORDINAER_RETT,
-            TRE_JURIDISKE_MEDLEMMER,
+            TRE_JURIDISKE_MEDLEMMER_TRRL_7_TREDJE_LEDD,
+            TRE_JURIDISKE_MEDLEMMER_TRRL_7_SJETTE_LEDD,
             FEM_MEDLEMMER,
         }
 

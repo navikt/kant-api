@@ -4,6 +4,8 @@ import io.kotest.matchers.shouldBe
 import jakarta.persistence.EntityManager
 import no.nav.klage.kant.config.RegistreringshjemmelJsonConfiguration
 import no.nav.klage.kant.domain.kvalitetsvurdering.AnkeITRKvalitetsvurderingV1
+import no.nav.klage.kant.domain.kvalitetsvurdering.AnkeITRKvalitetsvurderingV1.RettensSammensetning.AttfoeringskyndigEllerMedisinskKyndigEnum
+import no.nav.klage.kant.domain.kvalitetsvurdering.AnkeITRKvalitetsvurderingV1.RettensSammensetning.RettensSammensetningEnum
 import no.nav.klage.kant.domain.kvalitetsvurdering.AnkeITRKvalitetsvurderingV1Response
 import no.nav.klage.kant.domain.kvalitetsvurdering.AnkeKvalitetsvurderingV1
 import no.nav.klage.kant.domain.kvalitetsvurdering.AnkeKvalitetsvurderingV1Response
@@ -20,6 +22,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest
 import org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase
 import org.springframework.context.annotation.Import
+import org.springframework.core.io.ClassPathResource
 import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
 import org.testcontainers.containers.PostgreSQLContainer
@@ -57,8 +60,7 @@ class SaksdataKvalitetsvurderingRepositoryTest
                 AnkeITRKvalitetsvurderingV1(
                     rettensSammensetning =
                         AnkeITRKvalitetsvurderingV1.RettensSammensetning(
-                            rettensSammensetning =
-                                AnkeITRKvalitetsvurderingV1.RettensSammensetning.RettensSammensetningEnum.ORDINAER_RETT,
+                            rettensSammensetning = RettensSammensetningEnum.ORDINAER_RETT,
                         ),
                     kjennelsensBetydningOgLaeringsverdi =
                         AnkeITRKvalitetsvurderingV1.KjennelsensBetydningOgLaeringsverdi(
@@ -134,6 +136,57 @@ class SaksdataKvalitetsvurderingRepositoryTest
             entityManager.clear()
             repository.findById(anke.id).orElseThrow().kvalitetsvurdering shouldBe AnkeKvalitetsvurderingV1()
             assertColumn(id = anke.id, expectedType = "ANKE_V1")
+        }
+
+        @Test
+        fun `migrates only the legacy court composition and preserves adjacent fields`() {
+            val legacy = repository.saveAndFlush(saksdata(sakstype = Type.ANKE_I_TRYGDERETTEN_ETTER_2027))
+            val currentAssessment =
+                AnkeITRKvalitetsvurderingV1(
+                    rettensSammensetning =
+                        AnkeITRKvalitetsvurderingV1.RettensSammensetning(
+                            rettensSammensetning = RettensSammensetningEnum.TRE_JURIDISKE_MEDLEMMER_TRRL_7_SJETTE_LEDD,
+                        ),
+                )
+            val current =
+                repository.saveAndFlush(
+                    saksdata(
+                        sakstype = Type.ANKE_I_TRYGDERETTEN_ETTER_2027,
+                        kvalitetsvurdering = currentAssessment,
+                    ),
+                )
+            entityManager
+                .createNativeQuery("update saksdata set kvalitetsvurdering = cast(:assessment as jsonb) where id = :id")
+                .setParameter(
+                    "assessment",
+                    """
+                    {
+                      "type": "ANKE_ITR_V1",
+                      "rettensSammensetning": {
+                        "rettensSammensetning": "TRE_JURIDISKE_MEDLEMMER",
+                        "attfoeringskyndigEllerMedisinskKyndig": "NEI"
+                      }
+                    }
+                    """.trimIndent(),
+                ).setParameter("id", legacy.id)
+                .executeUpdate()
+
+            val migration =
+                ClassPathResource("db/migration/V3__migrate_rettens_sammensetning.sql")
+                    .getContentAsString(Charsets.UTF_8)
+            entityManager.createNativeQuery(migration).executeUpdate() shouldBe 1
+            entityManager.createNativeQuery(migration).executeUpdate() shouldBe 0
+            entityManager.clear()
+
+            repository.findById(legacy.id).orElseThrow().kvalitetsvurdering shouldBe
+                AnkeITRKvalitetsvurderingV1(
+                    rettensSammensetning =
+                        AnkeITRKvalitetsvurderingV1.RettensSammensetning(
+                            rettensSammensetning = RettensSammensetningEnum.TRE_JURIDISKE_MEDLEMMER_TRRL_7_TREDJE_LEDD,
+                            attfoeringskyndigEllerMedisinskKyndig = AttfoeringskyndigEllerMedisinskKyndigEnum.NEI,
+                        ),
+                )
+            repository.findById(current.id).orElseThrow().kvalitetsvurdering shouldBe currentAssessment
         }
 
         private fun assertColumn(
