@@ -57,7 +57,7 @@ class KvalitetsvurderingJsonTest {
                             AnkeITRKvalitetsvurderingV1.RettensSammensetning(
                                 rettensSammensetning =
                                     AnkeITRKvalitetsvurderingV1.RettensSammensetning.RettensSammensetningEnum
-                                        .TRE_JURIDISKE_MEDLEMMER,
+                                        .TRE_JURIDISKE_MEDLEMMER_TRRL_7_TREDJE_LEDD,
                             ),
                         kjennelsensBetydningOgLaeringsverdi =
                             AnkeITRKvalitetsvurderingV1.KjennelsensBetydningOgLaeringsverdi(
