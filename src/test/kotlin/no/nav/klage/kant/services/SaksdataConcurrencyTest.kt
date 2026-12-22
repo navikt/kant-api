@@ -28,9 +28,9 @@ import org.springframework.transaction.TransactionDefinition
 import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional
 import org.springframework.transaction.support.TransactionTemplate
-import org.testcontainers.containers.PostgreSQLContainer
 import org.testcontainers.junit.jupiter.Container
 import org.testcontainers.junit.jupiter.Testcontainers
+import org.testcontainers.postgresql.PostgreSQLContainer
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
@@ -264,7 +264,7 @@ class SaksdataConcurrencyTest
 
             @Container
             @JvmStatic
-            val postgres = PostgreSQLContainer<Nothing>("postgres:16-alpine")
+            val postgres = PostgreSQLContainer("postgres:18-alpine")
 
             @JvmStatic
             @DynamicPropertySource
