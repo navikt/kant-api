@@ -25,9 +25,9 @@ import org.springframework.context.annotation.Import
 import org.springframework.core.io.ClassPathResource
 import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
-import org.testcontainers.containers.PostgreSQLContainer
 import org.testcontainers.junit.jupiter.Container
 import org.testcontainers.junit.jupiter.Testcontainers
+import org.testcontainers.postgresql.PostgreSQLContainer
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
@@ -248,7 +248,7 @@ class SaksdataKvalitetsvurderingRepositoryTest
 
             @Container
             @JvmStatic
-            val postgres = PostgreSQLContainer<Nothing>("postgres:16-alpine")
+            val postgres = PostgreSQLContainer("postgres:18-alpine")
 
             @JvmStatic
             @DynamicPropertySource
