@@ -5,8 +5,8 @@ import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 import org.springframework.boot.gradle.tasks.bundling.BootJar
 
 val ktlintVersion = "1.8.0"
-val klageAuthVersion = "0.4.0"
-val klageKodeverkVersion = "3.4.9"
+val klageAuthVersion = "1.0.5"
+val klageKodeverkVersion = "4.0.7"
 val logstashVersion = "9.0"
 val springDocVersion = "3.3.1"
 
