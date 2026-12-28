@@ -8,7 +8,7 @@ val ktlintVersion = "1.8.0"
 val klageAuthVersion = "0.4.0"
 val klageKodeverkVersion = "3.4.9"
 val logstashVersion = "9.0"
-val springDocVersion = "3.3.0"
+val springDocVersion = "3.3.1"
 
 plugins {
     val kotlinVersion = "2.5.0"
