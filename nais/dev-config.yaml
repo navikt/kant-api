@@ -5,5 +5,8 @@ cluster: dev-gcp
 tenant: trygdeetaten.no
 replicas: 2
 allow_all_users: true
+groups:
+  - name: KABAL_SAKSBEHANDLING
+    value: 07add1e7-7195-4c37-828d-fdf23ec6bef1
 db_tier: db-f1-micro
 db_ha: false

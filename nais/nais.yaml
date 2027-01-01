@@ -46,6 +46,10 @@ spec:
       tenant: {{ tenant }}
       allowAllUsers: {{ allow_all_users }}
       claims:
+        groups:
+        {{#each groups}}
+          - id: {{value}}
+        {{/each}}
         extra:
           - NAVident
   accessPolicy:

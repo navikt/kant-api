@@ -5,5 +5,8 @@ cluster: prod-gcp
 tenant: nav.no
 replicas: 2
 allow_all_users: false
+groups:
+  - name: KABAL_SAKSBEHANDLING
+    value: 2b671b60-9650-4839-9139-40999bbb0f71
 db_tier: db-custom-1-3840
 db_ha: true
